@@ -417,6 +417,14 @@
     const changed = nextActive !== isActive;
     isActive = nextActive;
 
+    if (document.documentElement) {
+      if (isActive) {
+        document.documentElement.dataset.aoCuboBlurActive = "1";
+      } else {
+        delete document.documentElement.dataset.aoCuboBlurActive;
+      }
+    }
+
     if (isActive) {
       startObservers();
       renderOverlay();
