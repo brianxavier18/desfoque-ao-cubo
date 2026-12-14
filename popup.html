@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desfoque ao Cubo</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="icons/icon48.png" alt="Desfoque ao Cubo" class="logo" />
+      <div>
+        <h1>Desfoque ao Cubo</h1>
+        <p id="status-text" class="status">Carregando...</p>
+      </div>
+    </header>
+
+    <div class="action-stack">
+      <button id="screenshot-btn" class="primary-btn" type="button">
+        Print protegido <span class="shortcut">(Alt+Shift+P)</span>
+      </button>
+      <button id="toggle-btn" class="secondary-btn" type="button">
+        Ativar desfoque <span class="shortcut">(Alt+Shift+B)</span>
+      </button>
+      <button id="clear-manual-btn" class="secondary-btn hidden" type="button">
+        Limpar manuais (0)
+      </button>
+    </div>
+
+    <section class="section">
+      <h2>Proteção automática</h2>
+      <label class="site-toggle">
+        <input id="auto-call-protect" type="checkbox" checked />
+        <span>Auto-proteger em calls / transmissão</span>
+      </label>
+      <label class="site-toggle">
+        <input id="protect-print-screen" type="checkbox" checked />
+        <span>Proteger tecla PrintScreen</span>
+      </label>
+      <label class="site-toggle">
+        <input id="always-on-site" type="checkbox" />
+        <span>Sempre ativo em <strong id="hostname-label">—</strong></span>
+      </label>
+    </section>
+
+    <section class="section">
+      <h2>Perfis rápidos</h2>
+      <div class="presets">
+        <button id="preset-record" class="preset-btn" type="button" title="Blur 12px · Clique para revelar">Gravação</button>
+        <button id="preset-daily" class="preset-btn" type="button" title="Blur 6px · Passe o mouse para espiar">Diário</button>
+        <button id="preset-clean" class="preset-btn" type="button" title="Desativar desfoque nesta aba">Limpo</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Modo de revelação</h2>
+      <div class="segmented">
+        <button id="mode-click" class="seg-btn active" type="button">Clique</button>
+        <button id="mode-hover" class="seg-btn" type="button">Hover (espiar)</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Dados protegidos</h2>
+      <div class="checks">
+        <label><input type="checkbox" data-type="cpf" /> CPF</label>
+        <label><input type="checkbox" data-type="cnpj" /> CNPJ</label>
+        <label><input type="checkbox" data-type="brl" /> Valores (R$)</label>
+        <label><input type="checkbox" data-type="email" /> E-mail</label>
+        <label><input type="checkbox" data-type="phone" /> Telefone</label>
+        <label><input type="checkbox" data-type="pix" /> Chave Pix</label>
+        <label class="full-span"><input type="checkbox" data-type="secrets" /> Tokens / API Keys</label>
+      </div>
+    </section>
+
+    <section class="section">
+      <label for="custom-terms" class="field-label">Termos personalizados (separados por vírgula)</label>
+      <input id="custom-terms" class="text-input" type="text" placeholder="Ex.: João Silva, Estoke ao Cubo, Rua X" />
+    </section>
+
+    <section class="section">
+      <div class="row-between">
+        <label for="blur-range">Intensidade do desfoque</label>
+        <span id="blur-value" class="badge">8px</span>
+      </div>
+      <input id="blur-range" type="range" min="4" max="16" step="1" value="8" />
+    </section>
+
+    <footer class="footer">
+      Dica: selecione texto e aperte <strong>Alt+Shift+S</strong> (ou botão direito) para borrar manualmente.
+    </footer>
+  </div>
+
+  <script src="shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

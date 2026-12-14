@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Desfoque ao Cubo",
+  "version": "1.3.1",
+  "description": "Borra automaticamente CPF, CNPJ, valores em R$, e-mail, telefone e chave Pix antes de prints, chamadas ou transmissão de tela.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Desfoque ao Cubo",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "64": "icons/icon64.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage", "activeTab", "contextMenus", "tabs", "clipboardWrite"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-blur": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Ativar ou desativar o desfoque na aba atual"
+    },
+    "blur-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Borrar ou desborrar o elemento selecionado"
+    },
+    "protected-screenshot": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Tirar print protegido (borra, captura e desborra)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["screen-share-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/storage.js", "shared/toast.js", "detectors.js", "content.js"]
+    }
+  ]
+}

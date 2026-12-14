@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demo — Desfoque ao Cubo (Boleto / Comprovante Fictício)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f4f5;
+      color: #18181b;
+      padding: 40px 20px;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .subtitle { color: #71717a; font-size: 13px; margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #71717a;
+      margin-bottom: 4px;
+    }
+    .field p { font-size: 15px; font-weight: 600; margin: 0; }
+    .pix-box {
+      background: #f4f4f5;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .input-row label { display: block; font-size: 12px; margin-bottom: 6px; color: #52525b; }
+    .input-row input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Comprovante de Pagamento (Fictício)</h1>
+    <p class="subtitle">Página de teste para o Desfoque ao Cubo — pressione <strong>Alt+Shift+B</strong>.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label>Pagador (CPF)</label>
+        <p>123.456.789-09</p>
+      </div>
+      <div class="field">
+        <label>Beneficiário (CNPJ)</label>
+        <p>11.222.333/0001-81</p>
+      </div>
+      <div class="field">
+        <label>Valor do Documento</label>
+        <p>R$ 1.849,90</p>
+      </div>
+      <div class="field">
+        <label>Desconto / Saldo</label>
+        <p>R$ 250,00</p>
+      </div>
+      <div class="field">
+        <label>E-mail do Titular</label>
+        <p>financeiro.teste@exemplo.com.br</p>
+      </div>
+      <div class="field">
+        <label>Telefone / WhatsApp</label>
+        <p>(11) 98765-4321</p>
+      </div>
+    </div>
+
+    <div class="pix-box">
+      <strong>Chave Pix aleatória:</strong> 550e8400-e29b-41d4-a716-446655440000
+    </div>
+
+    <div class="input-row">
+      <label for="cpf-input">Campo de formulário com CPF:</label>
+      <input id="cpf-input" type="text" value="123.456.789-09" />
+    </div>
+  </div>
+</body>
+</html>
